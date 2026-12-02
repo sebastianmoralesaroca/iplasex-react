@@ -1,0 +1,93 @@
+:root {
+  --azulTienda: #16345a;
+  --azulTiendaOscuro: #102642;
+  --grisFondo: #f3f5f8;
+}
+
+body {
+  min-width: 320px;
+  background-color: var(--grisFondo);
+  color: #243247;
+}
+
+.barraNavegacion {
+  background-color: var(--azulTienda);
+}
+
+.nombreUsuario {
+  max-width: 15rem;
+  overflow-wrap: anywhere;
+}
+
+.barraNavegacion .nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--azulTienda);
+  --bs-btn-border-color: var(--azulTienda);
+  --bs-btn-hover-bg: var(--azulTiendaOscuro);
+  --bs-btn-hover-border-color: var(--azulTiendaOscuro);
+  --bs-btn-active-bg: var(--azulTiendaOscuro);
+  --bs-btn-active-border-color: var(--azulTiendaOscuro);
+  --bs-btn-disabled-bg: var(--azulTienda);
+  --bs-btn-disabled-border-color: var(--azulTienda);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--azulTienda);
+  --bs-btn-border-color: var(--azulTienda);
+  --bs-btn-hover-bg: var(--azulTienda);
+  --bs-btn-hover-border-color: var(--azulTienda);
+  --bs-btn-active-bg: var(--azulTiendaOscuro);
+  --bs-btn-active-border-color: var(--azulTiendaOscuro);
+}
+
+.imagenProducto {
+  height: 200px;
+  object-fit: contain;
+}
+
+.tituloProducto {
+  min-height: 3rem;
+}
+
+.precioProducto {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--azulTienda);
+}
+
+.imagenCarrito {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.tablaCarrito {
+  min-width: 760px;
+}
+
+.botonCantidad {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.imagenDetalle {
+  height: 360px;
+  object-fit: contain;
+}
+
+.inicio {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 3rem 12px;
+}
+
+.form-control:focus {
+  border-color: var(--azulTienda);
+  box-shadow: 0 0 0 0.25rem rgb(22 52 90 / 15%);
+}

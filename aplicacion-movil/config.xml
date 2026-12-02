@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="cl.tiendaonline.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Tienda Online</name>
+    <description>
+        Tienda React con catálogo, carrito, autenticación y pedidos en Firebase.
+    </description>
+    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
+        Apache Cordova Team
+    </author>
+    <content src="index.html" />
+    <engine name="android" spec="14.0.0" />
+    <preference name="android-targetSdkVersion" value="35" />
+    <preference name="android-compileSdkVersion" value="35" />
+    <preference name="android-buildToolsVersion" value="35.0.0" />
+    <preference name="GradleVersion" value="8.13" />
+    <preference name="scheme" value="https" />
+    <preference name="hostname" value="localhost" />
+    <preference name="AndroidInsecureFileModeEnabled" value="false" />
+    <!-- Origen virtual de los recursos empaquetados, servido por WebViewAssetLoader. -->
+    <allow-navigation href="https://localhost/*" />
+    <access origin="https://localhost" />
+    <access origin="https://identitytoolkit.googleapis.com" />
+    <access origin="https://securetoken.googleapis.com" />
+    <access origin="https://firestore.googleapis.com" />
+    <access origin="https://ssl.gstatic.com" />
+    <platform name="android">
+        <!-- Cordova Android también incluye INTERNET en su plantilla. -->
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.INTERNET" />
+        </config-file>
+        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+            <application android:usesCleartextTraffic="false" />
+        </edit-config>
+    </platform>
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+</widget>

@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{baseDatos}/documents {
+    match /pedidos/{idPedido} {
+      allow create: if request.auth != null
+        && request.resource.data.idUsuario == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'idUsuario', 'nombreCompleto', 'correoElectronico', 'telefono',
+          'direccion', 'comuna', 'observaciones', 'productos', 'total',
+          'fechaCreacion', 'estado'
+        ])
+        && request.resource.data.nombreCompleto is string
+        && request.resource.data.correoElectronico is string
+        && request.resource.data.telefono is string
+        && request.resource.data.direccion is string
+        && request.resource.data.comuna is string
+        && request.resource.data.observaciones is string
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.fechaCreacion == request.time
+        && request.resource.data.productos is list
+        && request.resource.data.productos.size() > 0
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0;
+      allow get, list: if request.auth != null
+        && resource.data.idUsuario == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

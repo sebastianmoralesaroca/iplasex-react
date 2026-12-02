@@ -1,0 +1,31 @@
+{
+  "name": "tienda-online",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "pruebas": "node pruebas/carrito.test.js && node pruebas/pedidos.test.js && node pruebas/autenticacion.test.js && node pruebas/configuracionFirebase.test.js",
+    "emulador": "firebase emulators:start --only auth,firestore,storage --project demo-tienda-online --config firebase.emulador.json",
+    "pruebas:firestore": "VITE_ENTORNO_FIREBASE=local firebase emulators:exec --only auth,firestore --project demo-tienda-online --config firebase.emulador.json \"node pruebas/firestore.emulador.test.js\"",
+    "dev": "vite",
+    "build": "vite build",
+    "compilar:android": "vite build --mode android",
+    "pruebas:android": "npm run build && npm run sincronizar:android && node pruebas/android.test.js",
+    "sincronizar:android": "node scripts/sincronizar-android.mjs",
+    "generar:apk": "bash scripts/generar-apk.sh",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "firebase": "^13.4.0",
+    "react": "19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^7.18.7",
+    "simple-react-validator": "^1.6.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.4.0"
+  }
+}

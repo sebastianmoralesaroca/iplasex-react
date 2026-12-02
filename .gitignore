@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-android/
+*.local
+.env.local
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Cordova y Android: dependencias y salidas regenerables.
+/aplicacion-movil/platforms/
+/aplicacion-movil/plugins/
+.gradle/
+.cache/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks

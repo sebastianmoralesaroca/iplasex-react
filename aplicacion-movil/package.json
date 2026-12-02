@@ -1,0 +1,24 @@
+{
+  "name": "cl.tiendaonline.app",
+  "displayName": "Tienda Online",
+  "version": "1.0.0",
+  "description": "Aplicación Android de Tienda Online. Estructura inicial de Apache Cordova.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Apache Cordova Team",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "cordova-android": "^14.0.0"
+  },
+  "dependencies": {},
+  "cordova": {
+    "platforms": [
+      "android"
+    ]
+  }
+}
